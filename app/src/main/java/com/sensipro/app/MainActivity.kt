@@ -29,8 +29,8 @@ class MainActivity : AppCompatActivity() {
 
     // REEMPLAZA ESTOS 3 IDs POR TUS UNIDADES REALES DE ADMOB CUANDO PUBLIQUES
     private val BANNER_ID = "ca-app-pub-2904109700977128/3639093453"
-    private val INTERSTITIAL_ID = "ca-app-pub-3940256099942544/1033173712"
-    private val REWARDED_ID = "ca-app-pub-3940256099942544/5224354917"
+    private val INTERSTITIAL_ID = "ca-app-pub-2904109700977128/9330403831"
+    private val REWARDED_ID = "ca-app-pub-2904109700977128/8835579817"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
