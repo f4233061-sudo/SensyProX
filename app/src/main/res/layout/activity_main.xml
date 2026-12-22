@@ -4,56 +4,148 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:background="#121212"
-    android:padding="20dp">
+    android:padding="16dp">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="SENSIPRO X"
         android:textColor="#FF1744"
-        android:textSize="28sp"
+        android:textSize="26sp"
         android:textStyle="bold"
         android:gravity="center"
-        android:layout_marginBottom="20dp"/>
+        android:layout_marginBottom="12dp"/>
 
-    <Spinner
-        android:id="@+id/spinnerDevice"
-        android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:background="#1E1E1E"
-        android:layout_marginBottom="16dp"/>
-
-    <TextView
-        android:id="@+id/tvResult"
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:background="#1E1E1E"
-        android:padding="16dp"
-        android:text="Selecciona tu teléfono y presiona copiar para obtener tu sensibilidad."
-        android:textColor="#FFFFFF"
-        android:textSize="16sp"
-        android:layout_marginBottom="16dp"/>
+        android:layout_weight="1">
 
-    <Button
-        android:id="@+id/btnCopyNormal"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:text="COPIAR SENSIBILIDAD NORMAL"
-        android:backgroundTint="#2979FF"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:layout_marginBottom="10dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <Button
-        android:id="@+id/btnCopyVip"
-        android:layout_width="match_parent"
-        android:layout_height="55dp"
-        android:text="DESBLOQUEAR Y COPIAR VIP (VIDEO)"
-        android:backgroundTint="#FF1744"
-        android:textColor="#FFFFFF"
-        android:textStyle="bold"
-        android:layout_marginBottom="16dp"/>
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="1. Elige tu juego y dispositivo"
+                android:textColor="#AAAAAA"
+                android:textSize="13sp"
+                android:layout_marginBottom="6dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerGame"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="#1E1E1E"
+                android:layout_marginBottom="10dp"/>
+
+            <Spinner
+                android:id="@+id/spinnerDevice"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="#1E1E1E"
+                android:layout_marginBottom="12dp"/>
+
+            <TextView
+                android:id="@+id/tvResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="110dp"
+                android:background="#1E1E1E"
+                android:padding="14dp"
+                android:text="Elige juego y modelo, luego pulsa copiar."
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:layout_marginBottom="12dp"/>
+
+            <Button
+                android:id="@+id/btnCopyNormal"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="COPIAR SENSIBILIDAD NORMAL"
+                android:backgroundTint="#2979FF"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:layout_marginBottom="8dp"/>
+
+            <Button
+                android:id="@+id/btnCopyVip"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="DESBLOQUEAR Y COPIAR VIP (VIDEO)"
+                android:backgroundTint="#FF1744"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:layout_marginBottom="18dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="2. Calculadora rápida de DPI"
+                android:textColor="#AAAAAA"
+                android:textSize="13sp"
+                android:layout_marginBottom="6dp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginBottom="8dp">
+
+                <EditText
+                    android:id="@+id/etCurrentDpi"
+                    android:layout_width="0dp"
+                    android:layout_height="46dp"
+                    android:layout_weight="1"
+                    android:background="#1E1E1E"
+                    android:hint="DPI actual (ej. 360)"
+                    android:textColorHint="#777777"
+                    android:textColor="#FFFFFF"
+                    android:inputType="number"
+                    android:padding="10dp"
+                    android:layout_marginEnd="8dp"/>
+
+                <Button
+                    android:id="@+id/btnCalcDpi"
+                    android:layout_width="wrap_content"
+                    android:layout_height="46dp"
+                    android:text="CALCULAR"
+                    android:backgroundTint="#00C853"
+                    android:textColor="#FFFFFF"
+                    android:textStyle="bold"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tvDpiResult"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="DPI sugerido: --"
+                android:textColor="#00E676"
+                android:textSize="14sp"
+                android:layout_marginBottom="18dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="3. Herramienta en pantalla"
+                android:textColor="#AAAAAA"
+                android:textSize="13sp"
+                android:layout_marginBottom="6dp"/>
+
+            <Button
+                android:id="@+id/btnCrosshair"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:text="ACTIVAR / QUITAR MIRA FLOTANTE"
+                android:backgroundTint="#6200EA"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:layout_marginBottom="12dp"/>
+
+        </LinearLayout>
+    </ScrollView>
 
     <FrameLayout
         android:id="@+id/adContainer"
