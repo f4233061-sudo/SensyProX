@@ -25,13 +25,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        MobileAds.initialize(this) {}
-        loadInterstitial()
-        loadRewarded()
-
-        val bannerView = findViewById<AdView>(R.id.adView)
-        bannerView.loadAd(AdRequest.Builder().build())
-
         val spinnerDevice = findViewById<Spinner>(R.id.spinnerDevice)
         val tvResult = findViewById<TextView>(R.id.tvResult)
         val btnCopyNormal = findViewById<Button>(R.id.btnCopyNormal)
@@ -40,30 +33,48 @@ class MainActivity : AppCompatActivity() {
         val devices = arrayOf("Infinix Smart 9 / Hot", "Xiaomi Redmi Note", "Samsung Galaxy A", "Motorola Moto G")
         spinnerDevice.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, devices)
 
+        try {
+            MobileAds.initialize(this) {
+                loadInterstitial()
+                loadRewarded()
+            }
+            val bannerView = findViewById<AdView>(R.id.adView)
+            bannerView.loadAd(AdRequest.Builder().build())
+        } catch (e: Exception) {
+            Toast.makeText(this, "Aviso Ads: ${e.message}", Toast.LENGTH_SHORT).show()
+        }
+
         btnCopyNormal.setOnClickListener {
             val sensi = "Juego: Free Fire / Blood Strike\nDispositivo: ${spinnerDevice.selectedItem}\nGeneral: 180 | Punto Rojo: 165 | Mira 2x: 150 | Botón: 48%"
             tvResult.text = sensi
             copyCounter++
 
-            if (copyCounter % 2 == 0 && mInterstitialAd != null) {
-                mInterstitialAd?.show(this)
-                loadInterstitial()
-            }
+            try {
+                if (copyCounter % 2 == 0 && mInterstitialAd != null) {
+                    mInterstitialAd?.show(this)
+                    loadInterstitial()
+                }
+            } catch (e: Exception) { }
             copyToClipboard(sensi)
         }
 
         btnCopyVip.setOnClickListener {
             val vipSensi = "VIP PRO - ${spinnerDevice.selectedItem}\nGeneral: 195 | Punto Rojo: 182 | Mira 2x: 170 | Mira 4x: 160 | DPI: 540"
-            if (mRewardedAd != null) {
-                mRewardedAd?.show(this) {
+            try {
+                if (mRewardedAd != null) {
+                    mRewardedAd?.show(this) {
+                        tvResult.text = vipSensi
+                        copyToClipboard(vipSensi)
+                        loadRewarded()
+                    }
+                } else {
                     tvResult.text = vipSensi
                     copyToClipboard(vipSensi)
                     loadRewarded()
                 }
-            } else {
+            } catch (e: Exception) {
                 tvResult.text = vipSensi
                 copyToClipboard(vipSensi)
-                loadRewarded()
             }
         }
     }
@@ -75,14 +86,18 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun loadInterstitial() {
-        InterstitialAd.load(this, INTERSTITIAL_TEST_ID, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
-            override fun onAdLoaded(ad: InterstitialAd) { mInterstitialAd = ad }
-        })
+        try {
+            InterstitialAd.load(this, INTERSTITIAL_TEST_ID, AdRequest.Builder().build(), object : InterstitialAdLoadCallback() {
+                override fun onAdLoaded(ad: InterstitialAd) { mInterstitialAd = ad }
+            })
+        } catch (e: Exception) { }
     }
 
     private fun loadRewarded() {
-        RewardedAd.load(this, REWARDED_TEST_ID, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
-            override fun onAdLoaded(ad: RewardedAd) { mRewardedAd = ad }
-        })
+        try {
+            RewardedAd.load(this, REWARDED_TEST_ID, AdRequest.Builder().build(), object : RewardedAdLoadCallback() {
+                override fun onAdLoaded(ad: RewardedAd) { mRewardedAd = ad }
+            })
+        } catch (e: Exception) { }
     }
 }
