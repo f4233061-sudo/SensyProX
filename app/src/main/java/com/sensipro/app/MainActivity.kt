@@ -18,6 +18,7 @@ class MainActivity : AppCompatActivity() {
     private var mRewardedAd: RewardedAd? = null
     private var copyCounter = 0
 
+    private val BANNER_TEST_ID = "ca-app-pub-3940256099942544/6300978111"
     private val INTERSTITIAL_TEST_ID = "ca-app-pub-3940256099942544/1033173712"
     private val REWARDED_TEST_ID = "ca-app-pub-3940256099942544/5224354917"
 
@@ -29,19 +30,23 @@ class MainActivity : AppCompatActivity() {
         val tvResult = findViewById<TextView>(R.id.tvResult)
         val btnCopyNormal = findViewById<Button>(R.id.btnCopyNormal)
         val btnCopyVip = findViewById<Button>(R.id.btnCopyVip)
+        val adContainer = findViewById<FrameLayout>(R.id.adContainer)
 
         val devices = arrayOf("Infinix Smart 9 / Hot", "Xiaomi Redmi Note", "Samsung Galaxy A", "Motorola Moto G")
         spinnerDevice.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, devices)
 
-        try {
-            MobileAds.initialize(this) {
-                loadInterstitial()
-                loadRewarded()
-            }
-            val bannerView = findViewById<AdView>(R.id.adView)
-            bannerView.loadAd(AdRequest.Builder().build())
-        } catch (e: Exception) {
-            Toast.makeText(this, "Aviso Ads: ${e.message}", Toast.LENGTH_SHORT).show()
+        adContainer.post {
+            try {
+                MobileAds.initialize(this) {
+                    loadInterstitial()
+                    loadRewarded()
+                }
+                val adView = AdView(this)
+                adView.adUnitId = BANNER_TEST_ID
+                adView.setAdSize(AdSize.BANNER)
+                adContainer.addView(adView)
+                adView.loadAd(AdRequest.Builder().build())
+            } catch (e: Exception) { }
         }
 
         btnCopyNormal.setOnClickListener {
