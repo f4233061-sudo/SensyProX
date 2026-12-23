@@ -15,15 +15,20 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
+      - name: Generar Keystore de Firma
+        run: |
+          keytool -genkeypair -v -keystore app/release.keystore -alias sensipro -keyalg RSA -keysize 2048 -validity 10000 -storepass SensiPro2026Key -keypass SensiPro2026Key -dname "CN=Asbel Soteldo, OU=Asbel Apps, O=SensiPro, L=San Felipe, ST=Yaracuy, C=VE"
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.4'
           cache-read-only: true
-      - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
-      - name: Upload APK
+      - name: Build Release APK
+        run: gradle assembleRelease --stacktrace
+      - name: Upload Release APK y Keystore
         uses: actions/upload-artifact@v4
         with:
-          name: SensiProX-APK
-          path: app/build/outputs/apk/debug/app-debug.apk
+          name: SensiProX-Release-Firmado
+          path: |
+            app/build/outputs/apk/release/app-release.apk
+            app/release.keystore
